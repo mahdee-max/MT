@@ -1,0 +1,574 @@
+/* 
+ * Elegant celestial theme inspired by starry night celebrations
+ * Features sophisticated dark backgrounds with golden accents for a premium, magical feel
+ */
+
+/* CSS Custom Properties for easy theme customization */
+:root {
+  /* Color System - Elegant celestial palette */
+  --bg-primary: #0a0a23;
+  --bg-secondary: #1a1a2e;
+  --bg-accent: #16213e;
+  --card-bg: rgba(255, 255, 255, 0.1);
+  --text-primary: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-muted: #b8b8b8;
+  --accent-gold: #ffd700;
+  --accent-purple: #9d4edd;
+  --accent-blue: #4cc9f0;
+  --accent-pink: #f72585;
+  
+  /* Spacing System */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-xxl: 4rem;
+  
+  /* Typography */
+  --font-primary: 'Georgia', 'Times New Roman', serif;
+  --font-secondary: system-ui, -apple-system, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+  
+  /* Layout */
+  --max-width: 1200px;
+  --border-radius: 12px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  
+  /* Animation timing */
+  --duration-fast: 0.2s;
+  --duration-normal: 0.3s;
+  --duration-slow: 0.6s;
+}
+
+/* Reset and base styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 50%, var(--bg-accent) 100%);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--accent-gold);
+  color: var(--bg-primary);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: 4px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  top: 6px;
+}
+
+/* Container for consistent layout */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+/* Animated starry background */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stars, .stars2, .stars3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.stars {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, var(--accent-gold), transparent),
+    radial-gradient(2px 2px at 40px 70px, var(--accent-blue), transparent),
+    radial-gradient(1px 1px at 90px 40px, var(--accent-purple), transparent),
+    radial-gradient(1px 1px at 130px 80px, var(--accent-pink), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: sparkle 3s linear infinite;
+}
+
+.stars2 {
+  background-image: 
+    radial-gradient(1px 1px at 40px 60px, var(--accent-gold), transparent),
+    radial-gradient(1px 1px at 80px 20px, var(--accent-blue), transparent);
+  background-repeat: repeat;
+  background-size: 300px 200px;
+  animation: sparkle 2s linear infinite reverse;
+}
+
+.stars3 {
+  background-image: 
+    radial-gradient(1px 1px at 10px 10px, var(--accent-purple), transparent),
+    radial-gradient(1px 1px at 150px 150px, var(--accent-pink), transparent);
+  background-repeat: repeat;
+  background-size: 250px 150px;
+  animation: sparkle 4s linear infinite;
+}
+
+@keyframes sparkle {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-100px); }
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-title {
+  margin-bottom: var(--space-lg);
+}
+
+.greeting {
+  display: block;
+  font-size: var(--text-md);
+  color: var(--accent-gold);
+  font-weight: normal;
+  margin-bottom: var(--space-sm);
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 0.5s forwards;
+}
+
+.main-title {
+  display: block;
+  font-size: var(--text-3xl);
+  font-weight: bold;
+  background: linear-gradient(45deg, var(--accent-gold), var(--accent-purple), var(--accent-blue), var(--accent-pink));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite, fadeInUp 1s ease-out 1s forwards;
+  opacity: 0;
+  margin-bottom: var(--space-sm);
+}
+
+.name {
+  display: block;
+  font-size: var(--text-xl);
+  color: var(--text-primary);
+  font-weight: 600;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 1.5s forwards;
+}
+
+.hero-message {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 2s forwards;
+}
+
+.birthday-date {
+  display: block;
+  font-size: var(--text-md);
+  color: var(--accent-gold);
+  margin-bottom: var(--space-xl);
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 2.5s forwards;
+}
+
+/* Buttons */
+.reveal-btn, .gift-btn {
+  background: linear-gradient(45deg, var(--accent-gold), var(--accent-purple));
+  border: none;
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--text-md);
+  color: var(--bg-primary);
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all var(--duration-normal) ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  animation: fadeInUp 1s ease-out 3s forwards;
+}
+
+.reveal-btn:hover, .reveal-btn:focus,
+.gift-btn:hover, .gift-btn:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(255, 215, 0, 0.4);
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.reveal-btn:active, .gift-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Surprise Section */
+.surprise-section {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all var(--duration-slow) ease;
+  margin: var(--space-xxl) 0;
+}
+
+.surprise-section.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.surprise-title {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-lg);
+  color: var(--accent-gold);
+  font-family: var(--font-primary);
+}
+
+.surprise-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.surprise-message {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-md);
+  color: var(--text-primary);
+}
+
+.wishes {
+  font-size: var(--text-md);
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Memory Gallery */
+.memories-section {
+  padding: var(--space-xxl) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.section-title {
+  text-align: center;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-xl);
+  color: var(--accent-gold);
+  font-family: var(--font-primary);
+}
+
+.memories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.memory-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: transform var(--duration-normal) ease, box-shadow var(--duration-normal) ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.memory-card:hover, .memory-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.memory-image {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.memory-content {
+  padding: var(--space-md);
+}
+
+.memory-content h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-sm);
+  color: var(--accent-gold);
+}
+
+.memory-content p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Personal Note */
+.personal-note-section {
+  padding: var(--space-xxl) 0;
+  position: relative;
+  z-index: 10;
+}
+
+.note-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--border-radius);
+  padding: var(--space-xl);
+  max-width: 800px;
+  margin: 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow);
+}
+
+.note-title {
+  text-align: center;
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-lg);
+  color: var(--accent-gold);
+  font-family: var(--font-primary);
+}
+
+.note-content p {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Finale Section */
+.finale-section {
+  padding: var(--space-xxl) 0;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.finale-title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-xl);
+  color: var(--accent-gold);
+  font-family: var(--font-primary);
+}
+
+/* Audio Controls */
+.audio-controls {
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.audio-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.audio-checkbox {
+  margin: 0 var(--space-sm);
+}
+
+#birthday-audio {
+  margin-top: var(--space-sm);
+  opacity: 0;
+  transition: opacity var(--duration-normal) ease;
+}
+
+#birthday-audio.visible {
+  opacity: 1;
+}
+
+/* Footer */
+.site-footer {
+  padding: var(--space-xl) 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 10;
+}
+
+.site-footer p {
+  margin-bottom: var(--space-sm);
+  color: var(--text-muted);
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--accent-gold);
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: var(--text-sm);
+}
+
+.text-btn:hover, .text-btn:focus {
+  color: var(--accent-purple);
+  outline: 1px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Confetti Animation */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: var(--accent-gold);
+  animation: confetti-fall 3s ease-out forwards;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    transform: translateY(30px);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .stars, .stars2, .stars3 {
+    animation: none;
+  }
+  
+  .main-title {
+    background: var(--accent-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: var(--text-2xl);
+  }
+  
+  .name {
+    font-size: var(--text-lg);
+  }
+  
+  .hero-message {
+    font-size: var(--text-md);
+  }
+  
+  .memories-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .note-card, .surprise-content {
+    padding: var(--space-lg);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-sm);
+  }
+  
+  .main-title {
+    font-size: var(--text-xl);
+  }
+  
+  .reveal-btn, .gift-btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--text-sm);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --card-bg: rgba(255, 255, 255, 0.2);
+    --text-secondary: #ffffff;
+  }
+}
+
+/* Focus styles for better accessibility */
+button:focus, input:focus {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
